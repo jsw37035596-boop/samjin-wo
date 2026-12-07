@@ -3,7 +3,7 @@
   "short_name": "가공실 4~7호",
   "description": "삼진식품(주) 가공실 현장 작업지시 화면 (평라인·봉라인)",
   "lang": "ko",
-  "id": "./",
+  "id": "/samjin-wo/b2/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
