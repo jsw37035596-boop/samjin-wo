@@ -3,7 +3,7 @@
   "short_name": "가공실 8~11호",
   "description": "삼진식품(주) 가공실 현장 작업지시 화면 (고급라인)",
   "lang": "ko",
-  "id": "./",
+  "id": "/samjin-wo/b3/",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
