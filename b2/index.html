@@ -67,6 +67,16 @@
   window.addEventListener('offline', function () { document.getElementById('off').style.display = 'flex'; });
   if (!navigator.onLine) { document.getElementById('off').style.display = 'flex'; sp.style.display = 'none'; }
   else open();
+  /* 2026-12-07 (사용자) 매일 04:30이 지나면 한 번 안쪽 화면을 처음부터 다시 엶 = F5와 같음 → 그사이 고친 화면 코드도 들어옴.
+     안쪽 화면의 04:30 자동 새로고침(wp-091 · wp-247)은 그날 자료만 다시 불러와 고친 코드는 안 들어왔음. 이 껍데기를 연 시각이 이미 04:30 뒤면 다음 날 04:30부터.
+     인터넷이 끊겨 있으면 건너뛰고 1분 뒤 다시 확인 */
+  function kstNow() { var k = new Date(Date.now() + 9 * 36e5); return { day: k.toISOString().slice(0, 10), hm: k.getUTCHours() * 60 + k.getUTCMinutes() }; }
+  var dayOpen = (function () { var n = kstNow(); return n.hm >= 270 ? n.day : ''; })();
+  setInterval(function () {
+    var n = kstNow();
+    if (n.hm < 270 || dayOpen === n.day || !navigator.onLine) return;
+    dayOpen = n.day; tries = 0; open('오늘 화면으로 새로 여는 중…');
+  }, 60000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
 </script>
 </body>
